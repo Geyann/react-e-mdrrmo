@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 
 export const REQUEST_FORM_GRADIENT =
-  "bg-gradient-to-r from-blue-600 via-blue-600 to-purple-600";
+  "bg-blue-600";
 
 export const FORM_INPUT_CLASS =
   "w-full min-h-12 rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 hover:border-indigo-300 hover:bg-white focus:border-purple-500 focus:bg-white focus:ring-4 focus:ring-purple-500/10 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500";
@@ -77,7 +77,7 @@ export function FormSectionHeading({
 }) {
   return (
     <div className="mb-5 flex items-start gap-3">
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-purple-600 text-white shadow-md shadow-blue-600/20">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white shadow-md shadow-blue-600/20">
         {step ? (
           <span className="text-sm font-black">
             {step}

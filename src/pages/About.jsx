@@ -1,11 +1,13 @@
 "use client";
-import logoImg1 from "../Images/icon3.png";
+import { useEffect, useState } from "react";
+import { supabase } from "../createClient"; // adjust path if needed
+import Gian from "../Images/Gian.jpg";
+import joris from "../Images/Joris.webp";
+import Jerame from "../Images/Jerame.jpg";
 import {
   Activity,
-  AlertTriangle,
   Ambulance,
   Archive,
-  BarChart3,
   Bell,
   BookOpen,
   Building2,
@@ -19,19 +21,14 @@ import {
   LayoutDashboard,
   Lock,
   Mail,
-  Map,
   MapPin,
   Phone,
-  Scale,
   ShieldCheck,
   Siren,
-  Sparkles,
-  Target,
   TriangleAlert,
   Truck,
   UserCheck,
   UserRound,
-  Users,
 } from "lucide-react";
 
 import hotImg from "../Images/hotline-h1.png";
@@ -40,96 +37,92 @@ import logoImg from "../Images/logoImg.webp";
 const GRADIENT_CLASS =
   "bg-gradient-to-r from-blue-600 via-blue-600 to-purple-600";
 
-const COMMAND_CENTER_LOCATION =
-  "https://www.google.com/maps/place/Naic+OMDRRMO/@14.3223974,120.7692561,17z/data=!3m1!4b1!4m6!3m5!1s0x3396295b46854c2b:0xa77ec6df7a6c2793!8m2!3d14.3223922!4d120.771831!16s%2Fg%2F11vlz6vvp5?entry=ttu";
-
-/* ══════════════════════════════════════════════════════════════════
-   SYSTEM IDENTITY (from manuscript)
-   ══════════════════════════════════════════════════════════════════ */
-
-const SYSTEM = {
-  name: "SafeResponse",
-  fullTitle:
-    "SafeResponse: A Centralized Incident Reporting and Ambulance Dispatch Platform of MDRRMO for Disaster and Medical Emergencies",
-  version: "1.0",
-  status: "Capstone research system · Under evaluation",
-  year: "2025–2026",
-  location: "Naic, Cavite, Philippines",
-  institution: "Cavite State University – Naic Campus",
-  program: "Bachelor of Science in Information Technology",
-  classification: "Undergraduate Capstone Research Project",
-  organization:
+// Fallback values (used when table is empty or fetch fails)
+const FALLBACK = {
+  organization_name:
     "Municipal Disaster Risk Reduction and Management Office (MDRRMO), Naic, Cavite",
-  description:
-    "A centralized web-based platform that supports incident reporting, ambulance dispatch coordination, digital patient information management, hazard reporting and mapping, and emergency incident monitoring for the Naic MDRRMO.",
-  purpose:
-    "To improve disaster and medical emergency operations by providing a single digital platform for reporting, coordination, monitoring, and records management.",
+  short_name: "MDRRMO Naic",
+  address: "Antero Soriano Highway",
+  barangay: "",
+  municipality: "Naic",
+  province: "Cavite",
+  postal_code: "4110",
+  hotline: "0917 812 8187",
+  alternate_hotline: "",
+  email: "naicmdrrmo768@gmail.com",
+  facebook_url: "",
+  google_maps_url:
+    "https://www.google.com/maps/place/Naic+OMDRRMO/@14.3223974,120.7692561,17z/data=!3m1!4b1!4m6!3m5!1s0x3396295b46854c2b:0xa77ec6df7a6c2793!8m2!3d14.3223922!4d120.771831!16s%2Fg%2F11vlz6vvp5?entry=ttu",
+  office_hours: "Monday – Friday, 8:00 AM – 5:00 PM",
+  command_center_notes:
+    "Contact the command center for emergency coordination, response assistance, and official incident information.",
+  research_personnel: [
+    {
+      name: "Dr. Michelle C. Tanega",
+      position: "Technical Adviser",
+      organization: "Cavite State University – Naic Campus",
+    },
+    {
+      name: "Ms. Dezza Anne A. Peregrina",
+      position: "Technical Critic",
+      organization: "Cavite State University – Naic Campus",
+    },
+    {
+      name: "Ms. Arvel O. Himor",
+      position: "Unit Research Coordinator",
+      organization: "Cavite State University – Naic Campus",
+    },
+    {
+      name: "Prof. Armina B. Pugay",
+      position: "Campus Administrator",
+      organization: "Cavite State University – Naic Campus",
+    },
+    {
+      name: "Mr. Augusto A. Gonzales",
+      position: "Client Representative",
+      organization: "MDRRMO Naic",
+    },
+  ],
 };
 
 /* ══════════════════════════════════════════════════════════════════
-   DEVELOPERS (from manuscript biographical data)
+   SYSTEM IDENTITY
    ══════════════════════════════════════════════════════════════════ */
+const SYSTEM = {
+  name: "SafeResponse",
+  year: "2025–2026",
+};
 
+/* ══════════════════════════════════════════════════════════════════
+   DEVELOPERS (static – images are local)
+   ══════════════════════════════════════════════════════════════════ */
 const DEVELOPERS = [
   {
     name: "Joris Y. Fabi",
     role: "Researcher / Documentation",
     program: "Bachelor of Science in Information Technology",
     institution: "Cavite State University – Naic Campus",
-    bio: "Born on September 5, 2002 in Las Piñas City. Middle child among four siblings, currently residing at Dorothea I, Naic, Cavite. Completed elementary education at Pamplona Elementary School Central (2012), junior high school at Naic National High School (2017), and senior high school in 2019.",
+    ProfileImage: joris,
   },
   {
     name: "Jerame L. Labid",
     role: "Researcher / Lead Documentation",
     program: "Bachelor of Science in Information Technology",
     institution: "Cavite State University – Naic Campus",
-    bio: "Born on August 27, 2001 and raised in Panubigan, Zamboanga del Sur. Currently residing in Sabang, Naic, Cavite. Completed elementary education at Southville 1 Elementary School (2013), junior high school at Maria Rodriguez Tinga Memorial National High School (2017), and senior high school at La Vlaize Integrated Science School (2019).",
+    ProfileImage: Jerame,
   },
   {
     name: "Gian Carlo F. Lintag",
     role: "Researcher / Lead Programmer",
     program: "Bachelor of Science in Information Technology",
     institution: "Cavite State University – Naic Campus",
-    bio: "Born on September 3, 2004 in Ermita, Manila and raised in Pamplona Tres, Las Piñas City. Currently residing in Timalan Balsahan, Naic, Cavite. Completed elementary education at Pulanlupa Elementary School – Camella Annex (2016), junior high school at Las Piñas East National High School (2021), and senior high school at Granby Colleges of Science and Technology (2023).",
-  },
-];
-
-/* ══════════════════════════════════════════════════════════════════
-   RESEARCH PERSONNEL (from acknowledgement)
-   ══════════════════════════════════════════════════════════════════ */
-
-const RESEARCH_PERSONNEL = [
-  {
-    name: "Dr. Michelle C. Tanega, DIT",
-    position: "Technical Adviser",
-    organization: "Cavite State University – Naic Campus",
-  },
-  {
-    name: "Ms. Dezza Anne A. Peregrina",
-    position: "Technical Critic / Technical Critic",
-    organization: "Cavite State University – Naic Campus",
-  },
-  {
-    name: "Dr. Ricky Jay Riel, DIT",
-    position: "Unit Research Coordinator",
-    organization: "Cavite State University – Naic Campus",
-  },
-  {
-    name: "Prof. Armina B. Pugay",
-    position: "Campus Administrator",
-    organization: "Cavite State University – Naic Campus",
-  },
-  {
-    name: "Mr. Augusto A. Gonzales",
-    position: "Client Representative",
-    organization: "MDRRMO Naic",
+    ProfileImage: Gian,
   },
 ];
 
 /* ══════════════════════════════════════════════════════════════════
    MISSION / VISION / VALUES
    ══════════════════════════════════════════════════════════════════ */
-
 const MISSION =
   "To provide the Naic MDRRMO with a centralized digital platform that supports organized incident reporting, emergency dispatch, hazard monitoring, digital patient documentation, and coordinated disaster response.";
 
@@ -165,24 +158,8 @@ const CORE_VALUES = [
 ];
 
 /* ══════════════════════════════════════════════════════════════════
-   OBJECTIVES (from manuscript)
+   FEATURES
    ══════════════════════════════════════════════════════════════════ */
-
-const GENERAL_OBJECTIVE =
-  "To design and develop SafeResponse: A Centralized Incident Reporting and Ambulance Dispatch Platform of MDRRMO for Disaster and Medical Emergencies that supports more efficient operations, situational awareness, and centralized data handling for the Naic MDRRMO.";
-
-const SPECIFIC_OBJECTIVES = [
-  "Define a system architecture capable of automated report summarization, digital patient data collection, crowdsourced hazard reporting, geo-referenced hazard mapping, and incident and dispatch management.",
-  "Design SafeResponse using React and JavaScript for the web application, PostgreSQL and Supabase for data management, and Leaflet for interactive mapping.",
-  "Provide role-based access for administrators, staff, registered residents, and guests according to operational needs.",
-  "Assess the system using an adapted ISO/IEC 25010 evaluation instrument focusing on functionality, performance efficiency, usability, reliability, security, maintainability, compatibility, and portability.",
-  "Develop an implementation plan that specifies deployment, training, and long-term use by the Naic MDRRMO.",
-];
-
-/* ══════════════════════════════════════════════════════════════════
-   FEATURES (aligned with manuscript + implemented modules)
-   ══════════════════════════════════════════════════════════════════ */
-
 const FEATURES = [
   {
     name: "Incident Reporting",
@@ -259,7 +236,6 @@ const FEATURES = [
 /* ══════════════════════════════════════════════════════════════════
    WORKFLOW
    ══════════════════════════════════════════════════════════════════ */
-
 const WORKFLOW = [
   {
     step: "01",
@@ -306,200 +282,73 @@ const WORKFLOW = [
 ];
 
 /* ══════════════════════════════════════════════════════════════════
-   USER ROLES
+   Helpers
    ══════════════════════════════════════════════════════════════════ */
+function buildContactDetails(settings) {
+  const s = { ...FALLBACK, ...settings };
 
-const USER_ROLES = [
-  {
-    role: "Guest",
-    description:
-      "Can view public information such as the about page, hazard map, and selected public resources.",
-    access: "Public",
-    permissions:
-      "Browse public pages; limited interaction depending on configured public forms.",
-  },
-  {
-    role: "Registered Resident",
-    description:
-      "Authenticated community users who can submit requests and monitor their own records.",
-    access: "Resident portal",
-    permissions:
-      "Submit incidents, hazards, appointments, check-ups, and vehicle requests; track personal submissions; manage profile settings.",
-  },
-  {
-    role: "Staff",
-    description:
-      "Operational MDRRMO personnel who process day-to-day requests and reports.",
-    access: "Staff portal",
-    permissions:
-      "Review and process assigned operational modules such as queues, vehicle requests, hazard reports, inventory-related tasks, and service workflows.",
-  },
-  {
-    role: "Administrator",
-    description:
-      "System and office administrators with oversight of approvals, users, and overall platform operations.",
-    access: "Admin portal",
-    permissions:
-      "Manage approvals, monitor reports, oversee users and operational records, and supervise platform administration.",
-  },
-];
+  const addressHelper = [s.municipality, s.postal_code, s.province]
+    .filter(Boolean)
+    .join(", ");
 
-/* ══════════════════════════════════════════════════════════════════
-   PRIVACY & SECURITY (only claims aligned with implemented stack)
-   ══════════════════════════════════════════════════════════════════ */
+  const contacts = [
+    {
+      label: "Emergency Hotline",
+      value: s.hotline || FALLBACK.hotline,
+      helper: s.short_name
+        ? `${s.short_name} Command Center`
+        : "MDRRMO Command Center",
+      href: `tel:+63${(s.hotline || FALLBACK.hotline)
+        .replace(/\D/g, "")
+        .replace(/^0/, "")}`,
+      icon: Phone,
+      iconClass:
+        "bg-rose-100 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300",
+      valueClass: "text-rose-700 dark:text-rose-300",
+    },
+    {
+      label: "Email Address",
+      value: s.email || FALLBACK.email,
+      helper: "For emergency coordination",
+      href: `mailto:${s.email || FALLBACK.email}`,
+      icon: Mail,
+      iconClass:
+        "bg-blue-100 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300",
+      valueClass: "text-blue-700 dark:text-blue-300",
+    },
+    {
+      label: "Command Center",
+      value: s.address || FALLBACK.address,
+      helper: addressHelper || "Naic, 4110 Cavite, Philippines",
+      href: s.google_maps_url || FALLBACK.google_maps_url,
+      icon: MapPin,
+      iconClass:
+        "bg-violet-100 text-violet-700 dark:bg-violet-950/50 dark:text-violet-300",
+      valueClass: "text-violet-700 dark:text-violet-300",
+    },
+  ];
 
-const SECURITY_POINTS = [
-  {
-    title: "Authentication",
-    description:
-      "User access is managed through authenticated sessions supported by Supabase Auth and role-aware portal routing.",
-  },
-  {
-    title: "Authorization & RBAC",
-    description:
-      "Access is separated across guest, resident, staff, and administrator portals according to assigned roles.",
-  },
-  {
-    title: "Data Protection",
-    description:
-      "Operational records are stored in a cloud-hosted PostgreSQL database managed through Supabase.",
-  },
-  {
-    title: "Patient & Request Information",
-    description:
-      "Sensitive request and patient-related fields are restricted to authorized accounts and operational workflows.",
-  },
-  {
-    title: "Account Security",
-    description:
-      "Users access only the portals and records associated with their authenticated identity and role.",
-  },
-  {
-    title: "Privacy Contact",
-    description:
-      "For privacy or data-handling concerns related to platform use, contact the MDRRMO Command Center through the published office channels.",
-  },
-];
+  if (s.alternate_hotline?.trim()) {
+    contacts.splice(1, 0, {
+      label: "Alternate Hotline",
+      value: s.alternate_hotline,
+      helper: "Secondary contact number",
+      href: `tel:+63${s.alternate_hotline
+        .replace(/\D/g, "")
+        .replace(/^0/, "")}`,
+      icon: Phone,
+      iconClass:
+        "bg-orange-100 text-orange-700 dark:bg-orange-950/50 dark:text-orange-300",
+      valueClass: "text-orange-700 dark:text-orange-300",
+    });
+  }
 
-/* ══════════════════════════════════════════════════════════════════
-   SCOPE & LIMITATIONS (from manuscript)
-   ══════════════════════════════════════════════════════════════════ */
-
-const SCOPE_POINTS = [
-  "Covers administrators, staff, responders, and registered community users of the Naic MDRRMO context.",
-  "Supports incident reporting, hazard reporting and mapping, appointment booking, outpatient check-up requests, vehicle borrowing, dashboards, notifications, and digital records.",
-  "Designed as a centralized web platform for local emergency coordination and community participation in Naic, Cavite.",
-];
-
-const LIMITATION_POINTS = [
-  "Requires stable internet access for synchronization and cloud database access; offline reporting is not supported.",
-  "The system is web-browser based and does not include a standalone native mobile application.",
-  "Geographic coverage is local to Naic, Cavite and is not intended as a nationwide MDRRMO deployment.",
-  "Does not integrate advanced external systems such as national disaster databases, weather forecasting APIs, or SMS gateways.",
-  "Crowdsourced hazard information depends on the accuracy of user-submitted reports and may require staff validation.",
-  "Automated summarization, where available, is intended to assist review and still benefits from human verification for critical decisions.",
-];
-
-/* ══════════════════════════════════════════════════════════════════
-   THEMATIC AREAS (existing content retained)
-   ══════════════════════════════════════════════════════════════════ */
-
-const thematicAreas = [
-  {
-    id: "01",
-    title: "Prevention and Mitigation",
-    icon: ShieldCheck,
-    gradient: "from-blue-600 to-blue-500",
-    iconClass:
-      "bg-blue-50 text-blue-700 ring-blue-100 dark:bg-blue-950/50 dark:text-blue-300 dark:ring-blue-900",
-    goal: "To avoid hazards and lessen potential adverse impacts.",
-    items: [
-      "Conducting scientific risk assessments and mapping.",
-      "Enforcing stricter building codes and zoning laws.",
-      "Implementing environmental protection programs such as reforestation.",
-    ],
-  },
-  {
-    id: "02",
-    title: "Preparedness",
-    icon: ClipboardCheck,
-    gradient: "from-violet-600 to-purple-500",
-    iconClass:
-      "bg-violet-50 text-violet-700 ring-violet-100 dark:bg-violet-950/50 dark:text-violet-300 dark:ring-violet-900",
-    goal: "To establish capacity to anticipate, cope, and recover efficiently.",
-    items: [
-      "Organizing and conducting regular community-based drills.",
-      "Managing functional evacuation centers and logistics.",
-      "Training local emergency responders and volunteers.",
-    ],
-  },
-  {
-    id: "03",
-    title: "Response",
-    icon: Siren,
-    gradient: "from-rose-600 to-red-500",
-    iconClass:
-      "bg-rose-50 text-rose-700 ring-rose-100 dark:bg-rose-950/50 dark:text-rose-300 dark:ring-rose-900",
-    goal: "To provide immediate and appropriate assistance during and after an event.",
-    items: [
-      "Leading Search, Rescue, and Retrieval operations.",
-      "Conducting rapid Damage and Needs Assessments.",
-      "Coordinating relief-goods distribution and medical services.",
-    ],
-  },
-  {
-    id: "04",
-    title: "Rehabilitation and Recovery",
-    icon: HeartHandshake,
-    gradient: "from-emerald-600 to-teal-500",
-    iconClass:
-      "bg-emerald-50 text-emerald-700 ring-emerald-100 dark:bg-emerald-950/50 dark:text-emerald-300 dark:ring-emerald-900",
-    goal: "To restore and improve the living conditions of the affected community.",
-    items: [
-      "Formulating Post-Disaster Needs Assessments.",
-      "Restoring critical services such as water, power, and roads.",
-      "Providing necessary psychosocial support to survivors.",
-    ],
-  },
-];
-
-const contactDetails = [
-  {
-    label: "Emergency Hotline",
-    value: "0917 812 8187",
-    helper: "MDRRMO Command Center",
-    href: "tel:+639178128187",
-    icon: Phone,
-    iconClass:
-      "bg-rose-100 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300",
-    valueClass: "text-rose-700 dark:text-rose-300",
-  },
-  {
-    label: "Email Address",
-    value: "naicmdrrmo768@gmail.com",
-    helper: "For emergency coordination",
-    href: "mailto:naicmdrrmo768@gmail.com",
-    icon: Mail,
-    iconClass:
-      "bg-blue-100 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300",
-    valueClass: "text-blue-700 dark:text-blue-300",
-  },
-  {
-    label: "Command Center",
-    value: "Antero Soriano Highway",
-    helper: "Naic, 4110 Cavite, Philippines",
-    href: COMMAND_CENTER_LOCATION,
-    icon: MapPin,
-    iconClass:
-      "bg-violet-100 text-violet-700 dark:bg-violet-950/50 dark:text-violet-300",
-    valueClass: "text-violet-700 dark:text-violet-300",
-  },
-];
+  return contacts;
+}
 
 /* ══════════════════════════════════════════════════════════════════
    UI ATOMS
    ══════════════════════════════════════════════════════════════════ */
-
 function SectionBadge({ icon: Icon, children, tone = "blue" }) {
   const tones = {
     blue: "bg-blue-50 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300",
@@ -513,7 +362,9 @@ function SectionBadge({ icon: Icon, children, tone = "blue" }) {
 
   return (
     <div
-      className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-[10px] font-black uppercase tracking-[0.16em] ${tones[tone] || tones.blue}`}
+      className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-[10px] font-black uppercase tracking-[0.16em] ${
+        tones[tone] || tones.blue
+      }`}
     >
       {Icon ? <Icon className="h-4 w-4" aria-hidden="true" /> : null}
       {children}
@@ -521,7 +372,7 @@ function SectionBadge({ icon: Icon, children, tone = "blue" }) {
   );
 }
 
-function SectionHeading({ id, badge, badgeIcon, tone, title, subtitle }) {
+function SectionHeading({ badge, badgeIcon, tone, title, subtitle }) {
   return (
     <div className="mx-auto max-w-3xl text-center">
       <div className="flex justify-center">
@@ -529,10 +380,7 @@ function SectionHeading({ id, badge, badgeIcon, tone, title, subtitle }) {
           {badge}
         </SectionBadge>
       </div>
-      <h2
-        id={id}
-        className="mt-5 text-2xl font-black tracking-tight text-slate-900 dark:text-white sm:text-3xl"
-      >
+      <h2 className="mt-5 text-2xl font-black tracking-tight text-slate-900 dark:text-white sm:text-3xl">
         {title}
       </h2>
       {subtitle ? (
@@ -546,7 +394,7 @@ function SectionHeading({ id, badge, badgeIcon, tone, title, subtitle }) {
 
 function ContactCard({ contact }) {
   const Icon = contact.icon;
-  const external = contact.href.startsWith("http");
+  const external = contact.href?.startsWith("http");
 
   return (
     <a
@@ -582,62 +430,55 @@ function ContactCard({ contact }) {
   );
 }
 
-function ThematicAreaCard({ area }) {
-  const Icon = area.icon;
-
-  return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:border-blue-300 hover:shadow-xl dark:border-slate-700 dark:bg-slate-900 dark:hover:border-blue-800">
-      <div
-        className={`h-1.5 bg-gradient-to-r ${area.gradient}`}
-        aria-hidden="true"
-      />
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <div className="flex items-start justify-between gap-4">
-          <div
-            className={`flex h-12 w-12 items-center justify-center rounded-xl ring-1 transition group-hover:scale-105 ${area.iconClass}`}
-          >
-            <Icon className="h-6 w-6" aria-hidden="true" />
-          </div>
-          <span className="font-mono text-3xl font-black text-slate-100 transition group-hover:text-blue-100 dark:text-slate-800">
-            {area.id}
-          </span>
-        </div>
-        <h3 className="mt-5 text-lg font-black leading-tight text-slate-800 dark:text-white">
-          {area.title}
-        </h3>
-        <div className="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-3 dark:border-slate-700 dark:bg-slate-950/50">
-          <p className="text-xs font-black uppercase tracking-[0.12em] text-slate-400 dark:text-slate-500">
-            Goal
-          </p>
-          <p className="mt-1 text-sm font-semibold leading-6 text-slate-700 dark:text-slate-300">
-            {area.goal}
-          </p>
-        </div>
-        <ul className="mt-5 space-y-3">
-          {area.items.map((item) => (
-            <li
-              key={item}
-              className="flex items-start gap-2.5 text-sm leading-6 text-slate-600 dark:text-slate-300"
-            >
-              <span
-                className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-white ${area.gradient}`}
-              >
-                <Check className="h-3 w-3" strokeWidth={3} aria-hidden="true" />
-              </span>
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </article>
-  );
-}
-
 /* ══════════════════════════════════════════════════════════════════
    PAGE
    ══════════════════════════════════════════════════════════════════ */
-
 export default function About() {
+  const [settings, setSettings] = useState(FALLBACK);
+  const [loadingSettings, setLoadingSettings] = useState(true);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const load = async () => {
+      try {
+        const { data, error } = await supabase
+          .from("mdrrmo_settings")
+          .select("*")
+          .order("id", { ascending: true })
+          .limit(1)
+          .maybeSingle();
+
+        if (error) throw error;
+
+        if (!cancelled && data) {
+          setSettings({ ...FALLBACK, ...data });
+        }
+      } catch (err) {
+        console.error("Failed to load MDRRMO settings:", err);
+      } finally {
+        if (!cancelled) setLoadingSettings(false);
+      }
+    };
+
+    load();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const contactDetails = buildContactDetails(settings);
+  const commandNotes =
+    settings.command_center_notes || FALLBACK.command_center_notes;
+  const displayName = settings.short_name || "MDRRMO Naic";
+
+  // Dynamic research personnel (falls back to default list)
+  const researchPersonnel =
+    Array.isArray(settings.research_personnel) &&
+    settings.research_personnel.length > 0
+      ? settings.research_personnel
+      : FALLBACK.research_personnel;
+
   return (
     <main className="min-h-screen bg-slate-50 px-4 py-8 font-sans text-slate-800 dark:bg-slate-950 dark:text-slate-100 sm:px-6 sm:py-10 lg:px-8">
       {/* 1. SYSTEM HERO */}
@@ -655,22 +496,19 @@ export default function About() {
 
         <div className="relative grid gap-8 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
           <div className="text-center lg:text-left">
-            
-
             <div className="mx-auto mt-6 flex w-fit items-center justify-center rounded-3xl border border-white/20 bg-white p-3 shadow-xl ring-1 ring-white/30 lg:mx-0">
               <img
                 src={logoImg}
                 alt="SafeResponse / MDRRMO logo"
-                className="h-20  w-32 object-contain sm:h-30 sm:w-40"
+                className="h-20 w-32 object-contain sm:h-30 sm:w-40"
               />
             </div>
 
-            
             <h1 className="mt-2 text-2xl font-black leading-tight text-white sm:text-3xl lg:text-4xl">
-             SafeResponse
+              SafeResponse
             </h1>
             <p className="mx-auto mt-4 max-w-3xl text-sm leading-7 text-blue-50/90 sm:text-base lg:mx-0">
-               A centralized incident reporting and ambulance dispatch platform
+              A centralized incident reporting and ambulance dispatch platform
               for disaster and medical emergencies.
             </p>
           </div>
@@ -679,7 +517,7 @@ export default function About() {
             {[
               {
                 label: "Target Organization",
-                value: "MDRRMO Naic",
+                value: displayName,
                 icon: Building2,
               },
               {
@@ -727,7 +565,7 @@ export default function About() {
         <div className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-2xl shadow-slate-900/10 dark:border-slate-700 dark:bg-slate-900 dark:shadow-black/30">
           <div className={`h-1.5 ${GRADIENT_CLASS}`} aria-hidden="true" />
 
-          {/* 4. MISSION VISION VALUES */}
+          {/* MISSION VISION VALUES */}
           <section className="border-t border-slate-200 bg-slate-50 px-5 py-10 sm:px-8 sm:py-12 lg:px-12 dark:border-slate-800 dark:bg-slate-950/40">
             <SectionHeading
               badge="Mission, Vision & Values"
@@ -770,7 +608,7 @@ export default function About() {
             </div>
           </section>
 
-          {/* 5. FEATURES */}
+          {/* FEATURES */}
           <section className="border-t border-slate-200 px-5 py-10 sm:px-8 sm:py-12 lg:px-12 dark:border-slate-800">
             <SectionHeading
               badge="Key Features"
@@ -806,7 +644,7 @@ export default function About() {
             </div>
           </section>
 
-          {/* 6. HOW IT WORKS */}
+          {/* HOW IT WORKS */}
           <section className="border-t border-slate-200 bg-slate-50 px-5 py-10 sm:px-8 sm:py-12 lg:px-12 dark:border-slate-800 dark:bg-slate-950/40">
             <SectionHeading
               badge="How It Works"
@@ -843,9 +681,7 @@ export default function About() {
             </div>
           </section>
 
-         
-
-          {/* 8. DEVELOPERS + RESEARCH PERSONNEL */}
+          {/* DEVELOPERS + RESEARCH PERSONNEL */}
           <section className="border-t border-slate-200 bg-slate-50 px-5 py-10 sm:px-8 sm:py-12 lg:px-12 dark:border-slate-800 dark:bg-slate-950/40">
             <SectionHeading
               badge="Researchers & Personnel"
@@ -853,14 +689,19 @@ export default function About() {
               title="Developers and research contributors"
             />
 
+            {/* Developers (static with images) */}
             <div className="mt-8 grid gap-4 lg:grid-cols-3">
               {DEVELOPERS.map((dev) => (
                 <article
                   key={dev.name}
                   className="rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900"
                 >
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-600 text-white">
-                    <UserRound className="h-6 w-6" aria-hidden="true" />
+                  <div className="flex items-center">
+                    <img
+                      src={dev.ProfileImage}
+                      alt={`${dev.name} avatar`}
+                      className="h-24 w-20 rounded-2xl object-cover ring-1 ring-slate-200 dark:ring-slate-700"
+                    />
                   </div>
                   <h3 className="mt-4 text-base font-black text-slate-800 dark:text-white">
                     {dev.name}
@@ -874,15 +715,13 @@ export default function About() {
                   <p className="text-xs text-slate-500 dark:text-slate-400">
                     {dev.institution}
                   </p>
-                  <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
-                    {dev.bio}
-                  </p>
                 </article>
               ))}
             </div>
 
+            {/* Research Personnel (dynamic from database) */}
             <div className="mt-6 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-              {RESEARCH_PERSONNEL.map((person) => (
+              {researchPersonnel.map((person) => (
                 <div
                   key={person.name}
                   className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900"
@@ -900,81 +739,9 @@ export default function About() {
               ))}
             </div>
           </section>
-
-          {/* 9. MDRRMO + LEGAL + THEMATIC */}
-          <section className="border-t border-slate-200 px-5 py-10 sm:px-8 sm:py-12 lg:px-12 dark:border-slate-800">
-            <SectionHeading
-              badge="MDRRMO Naic"
-              badgeIcon={Building2}
-              title="Partner organization and DRRM foundation"
-              subtitle="SafeResponse is a student-developed platform designed to support the operations of the Naic MDRRMO."
-            />
-
-            <div className="mt-8 grid gap-4 lg:grid-cols-1">
-             
-
-              <div className="flex flex-col gap-4 rounded-2xl border border-blue-200 bg-blue-50 p-5 dark:border-blue-900 dark:bg-blue-950/40">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-blue-600 shadow-sm dark:bg-slate-900 dark:text-blue-400">
-                  <Scale className="h-6 w-6" aria-hidden="true" />
-                </div>
-                <div>
-                  <p className="text-[10px] font-black uppercase tracking-[0.16em] text-blue-600 dark:text-blue-400">
-                    Legal Basis
-                  </p>
-                  <h3 className="mt-1 text-lg font-black text-blue-950 dark:text-blue-100">
-                    Republic Act No. 10121
-                  </h3>
-                  <p className="mt-1 text-sm font-semibold text-blue-900 dark:text-blue-100">
-                    Philippine Disaster Risk Reduction and Management Act of
-                    2010
-                  </p>
-                  <p className="mt-2 text-sm leading-6 text-blue-800 dark:text-blue-200">
-                    Provides the legal foundation for local DRRM institutions,
-                    preparedness, response coordination, and risk reduction
-                    responsibilities that inform the operational context of
-                    SafeResponse.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-8">
-              <h3 className="text-center text-lg font-black text-slate-800 dark:text-white">
-                Four Thematic Areas of DRRM
-              </h3>
-              <div className="mt-5 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-                {thematicAreas.map((area) => (
-                  <ThematicAreaCard key={area.id} area={area} />
-                ))}
-              </div>
-            </div>
-          </section>
-          {/* 12. ACKNOWLEDGMENT */}
-          <section className="border-t border-slate-200 bg-slate-50 px-5 py-10 sm:px-8 sm:py-12 lg:px-12 dark:border-slate-800 dark:bg-slate-950/40">
-            <SectionHeading
-              badge="Acknowledgment"
-              badgeIcon={HeartHandshake}
-              title="With gratitude"
-            />
-            <div className="mx-auto mt-8 max-w-4xl rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900">
-              <p className="text-sm leading-7 text-slate-600 dark:text-slate-300">
-                The researchers express their gratitude to Almighty God; Technical
-                Adviser <strong>Dr. Michelle C. Tanega</strong>; Technical Critic{" "}
-                <strong>Ms. Dezza Anne A. Peregrina</strong>; Unit Research
-                Coordinator <strong>Dr. Ricky Jay Riel</strong>; Campus
-                Administrator <strong>Prof. Armina B. Pugay</strong>;{" "}
-                <strong>Mr. Augusto A. Gonzales</strong> and the MDRRMO staff
-                for guidance and cooperation; and their families, classmates,
-                and friends for continued support throughout the completion of
-                this study.
-              </p>
-            </div>
-          </section>
-
-        
         </div>
 
-        {/* EMERGENCY CONTACT */}
+        {/* EMERGENCY CONTACT (dynamic) */}
         <section
           aria-labelledby="emergency-contact-title"
           className="relative overflow-hidden rounded-[2rem] bg-slate-950 p-5 text-white shadow-2xl shadow-red-950/20 sm:p-8 lg:p-10"
@@ -1007,17 +774,22 @@ export default function About() {
                     id="emergency-contact-title"
                     className="mt-2 text-2xl font-black text-white sm:text-3xl"
                   >
-                    MDRRMO Command Center
+                    {displayName} Command Center
                   </h2>
                   <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-300">
-                    Contact the command center for emergency coordination,
-                    response assistance, and official incident information.
+                    {commandNotes}
                   </p>
                 </div>
               </div>
             </div>
 
-            <div className="mt-7 grid gap-4 md:grid-cols-3">
+            <div
+              className={`mt-7 grid gap-4 ${
+                contactDetails.length > 3
+                  ? "md:grid-cols-2 lg:grid-cols-4"
+                  : "md:grid-cols-3"
+              }`}
+            >
               {contactDetails.map((contact) => (
                 <ContactCard key={contact.label} contact={contact} />
               ))}
@@ -1033,8 +805,8 @@ export default function About() {
                   For immediate life-threatening situations
                 </p>
                 <p className="mt-1 text-xs leading-6 text-amber-100/70">
-                  Contact the MDRRMO Command Center and follow instructions from
-                  authorized emergency responders.
+                  Contact the {displayName} Command Center and follow
+                  instructions from authorized emergency responders.
                 </p>
               </div>
             </div>
@@ -1042,7 +814,7 @@ export default function About() {
         </section>
 
         <footer className="px-2 text-center text-xs leading-6 text-slate-400 dark:text-slate-600">
-          SafeResponse ·  MDRRMO Naic, Cavite
+          SafeResponse · {displayName}, {settings.province || "Cavite"}
         </footer>
       </div>
     </main>

@@ -180,7 +180,7 @@ export default function Home() {
 
         <div
           aria-hidden="true"
-          className="absolute -right-16 bottom-0 -z-10 h-96 w-96 rounded-full bg-purple-500/20 blur-3xl"
+          className="absolute -right-16 bottom-0 -z-10 h-96 w-96 rounded-full bg-blue-500/20 blur-3xl"
         />
 
         <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 pb-24 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20 lg:px-8 lg:pb-28">
@@ -195,7 +195,7 @@ export default function Home() {
               Report Hazards.
               <br />
               Keep Naic{" "}
-              <span className="bg-gradient-to-r from-blue-400 via-purple-400 to-red-400 bg-clip-text text-transparent">
+              <span className="bg-blue-600 bg-clip-text text-transparent">
                 safe.
               </span>
             </h1>
@@ -210,7 +210,7 @@ export default function Home() {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
               <Link
                 to="/hazardmap"
-                className="group inline-flex min-h-14 items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-4 text-sm font-extrabold text-white shadow-2xl shadow-blue-950/40 transition hover:-translate-y-0.5 hover:from-blue-700 hover:to-purple-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#071426] sm:text-base"
+                className="group inline-flex min-h-14 items-center justify-center gap-3 rounded-2xl bg-blue-600 px-6 py-4 text-sm font-extrabold text-white shadow-2xl shadow-blue-950/40 transition hover:-translate-y-0.5 hover:from-blue-700 hover:to-purple-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#071426] sm:text-base"
               >
                 <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/15">
                   <Map className="h-5 w-5" aria-hidden="true" />
@@ -674,7 +674,7 @@ export default function Home() {
       <footer className="border-t border-slate-200 bg-white py-8 dark:border-slate-800 dark:bg-slate-900">
         <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-purple-600 text-white shadow-lg">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 text-white shadow-lg">
               <img
                                   src={Icon}
                                   alt="SafeResponse Logo"

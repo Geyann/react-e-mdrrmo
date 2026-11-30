@@ -414,7 +414,7 @@ export default function PortalNavbar({
       {/* =====================================================
           TOP NAVIGATION
       ===================================================== */}
-      <header className="fixed inset-x-0 top-0 z-[1000] h-16 border-b border-white/20 bg-gradient-to-r from-blue-600 via-blue-600 to-purple-600 shadow-xl shadow-purple-950/15">
+      <header className="fixed inset-x-0 top-0 z-[1000] h-16 border-b border-white/20 bg-blue-600 shadow-xl shadow-purple-950/15">
         <div className="flex h-full items-center justify-between gap-3 px-3 sm:px-5">
           {/* Left side */}
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">
@@ -510,7 +510,7 @@ export default function PortalNavbar({
         id="portal-navigation-sidebar"
         aria-label={`${portalTitle} navigation`}
         className={[
-          "fixed bottom-0 left-0 top-16 z-[1020] flex w-[17rem] flex-col overflow-y-auto overflow-x-hidden border-r border-white/15 bg-gradient-to-b from-blue-600 via-blue-600 to-purple-700 p-3 shadow-2xl transition-all duration-300 lg:z-[900]",
+          "fixed bottom-0 left-0 top-16 z-[1020] flex w-[17rem] flex-col overflow-y-auto overflow-x-hidden border-r border-white/15 bg-blue-600 p-3 shadow-2xl transition-all duration-300 lg:z-[900]",
           collapsed ? "lg:w-20" : "lg:w-[17rem]",
           mobileOpen
             ? "visible translate-x-0"
