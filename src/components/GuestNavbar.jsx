@@ -22,7 +22,7 @@ export default function GuestNavbar() {
 
   return (
     <>
-      <header className="fixed inset-x-0 top-0 z-[1000] h-16 border-b border-white/20 bg-gradient-to-r from-blue-600 via-blue-600 to-purple-600 shadow-xl shadow-purple-950/15">
+      <header className="fixed inset-x-0 top-0 z-[1000] h-16 border-b border-white/20 bg-blue-600 shadow-xl shadow-purple-950/15">
         <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-3 sm:px-5 lg:px-8">
           {/* Brand */}
           <Link

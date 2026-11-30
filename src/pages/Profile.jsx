@@ -37,7 +37,7 @@ import { supabase } from "../createClient";
  * ============================================================= */
 
 const GRADIENT_CLASS =
-  "bg-gradient-to-r from-blue-600 via-blue-600 to-purple-600";
+  "bg-blue-600";
 
 const PROFILE_BUCKET = "images";
 const MAX_PROFILE_IMAGE_BYTES = 8 * 1024 * 1024;
@@ -760,7 +760,7 @@ function ProfilePictureEditor({
             }
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-blue-500 to-purple-600">
+          <div className="flex h-full w-full items-center justify-center bg-blue-600">
             <span className="text-3xl font-black text-white sm:text-4xl">
               {initials}
             </span>
@@ -789,7 +789,7 @@ function ProfilePictureEditor({
             ? "Change profile picture"
             : "Add profile picture"
         }
-        className="absolute -bottom-2 -left-2 flex h-9 w-9 items-center justify-center rounded-xl border-2 border-white bg-gradient-to-r from-blue-600 via-blue-600 to-purple-600 text-white shadow-lg transition hover:brightness-105 focus:outline-none focus-visible:ring-4 focus-visible:ring-white/40 disabled:cursor-not-allowed disabled:opacity-60"
+        className="absolute -bottom-2 -left-2 flex h-9 w-9 items-center justify-center rounded-xl border-2 border-white bg-blue-600 to-purple-600 text-white shadow-lg transition hover:brightness-105 focus:outline-none focus-visible:ring-4 focus-visible:ring-white/40 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {uploading ? (
           <Loader2 className="h-4 w-4 animate-spin" />
@@ -876,7 +876,7 @@ function SectionHeading({
 }) {
   return (
     <div className="mb-4 flex items-start gap-3">
-      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-purple-600 text-white shadow-md">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white shadow-md">
         <Icon className="h-5 w-5" />
       </div>
 
@@ -1455,7 +1455,7 @@ export default function Profile() {
     setLoggingOut(true);
 
     try {
-      await supabase.auth.signOut();
+      await supabase.auth.signOut({ scope: "local" });
     } catch {
       // Manual staff accounts may not have a Supabase session.
     }
@@ -1701,17 +1701,19 @@ export default function Profile() {
             </div>
 
             <div className="flex flex-col items-start gap-3 sm:items-end">
-              <button
-                type="button"
-                onClick={() =>
-                  navigate(backPath)
-                }
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-white/20 focus:outline-none focus-visible:ring-4 focus-visible:ring-white/30"
-              >
-                <ArrowLeft className="h-4 w-4" />
+              {isResident && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        navigate("/edit-profile")
+                      }
+                      className = "inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/10 px-4 py-2 text-sm font-black text-white shadow-lg transition hover:bg-blue-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-white/40"
+                    >
+                      <Pencil className="h-4 w-4" />
 
-                Back to Dashboard
-              </button>
+                      Edit Profile
+                    </button>
+                  )}
 
               <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-blue-100">
                 Naic, Cavite
@@ -1856,7 +1858,7 @@ export default function Profile() {
 
                 <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:flex-row sm:items-center sm:justify-between dark:border-slate-700 dark:bg-slate-950/50">
                   <div className="flex min-w-0 items-center gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-purple-600 text-white">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white">
                       <IdCard className="h-5 w-5" />
                     </div>
 

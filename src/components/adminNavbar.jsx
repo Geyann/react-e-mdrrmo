@@ -8,6 +8,7 @@ import {
   Stethoscope,
   TriangleAlert,
   Truck,
+  Building2,
 } from "lucide-react";
 import PortalNavbar from "./PortalNavbar";
 
@@ -86,7 +87,12 @@ const ADMIN_LINKS = [
     to: "/admin/settings",
     label: "Settings",
     icon: SettingsIcon,
+  },{
+    to: "/admin/MDRRMO-settings",
+    label: "MDRRMO Information",
+    icon: Building2,
   },
+  
 ];
 
 export default function AdminNavbar() {

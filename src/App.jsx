@@ -9,12 +9,13 @@ import {
 
 import { supabase } from "./createClient";
 
+import GuestMonthlyIncidentTrends from "./pages/GuestMonthlyIncidentTrends"; 
 import AdminAppointmentDashboard from "./components/AdminAppointmentDashboard";
 import AdminDashboard from "./components/AdminDashboard";
 import AdminNavbar from "./components/adminNavbar";
 import AdminLoginRedirect from "./components/AdminLoginRedirect";
 import {AppDialogProvider} from "./components/AppDialog";
-
+import MDRRMOSettings from "./pages/MDRRMOSettings";
 import Navbar from "./components/navbar";
 import GuestNavbar from "./components/GuestNavbar";
 import StaffNavbar from "./components/StaffNavbar";
@@ -281,7 +282,7 @@ export default function App() {
 
               <Route
                 path="/guest/yearly-incident-trends"
-                element={<MonthlyIncidentTrends />}
+                element={<GuestMonthlyIncidentTrends />}
               />
 
               {/* ==========================================
@@ -432,6 +433,14 @@ export default function App() {
                 element={
                   <ProtectedRoute adminOnly>
                     <AdminHazardMap />
+                  </ProtectedRoute>
+                }
+              />
+              <Route
+                path="/admin/MDRRMO-settings"
+                element={
+                  <ProtectedRoute adminOnly>
+                    <MDRRMOSettings />
                   </ProtectedRoute>
                 }
               />

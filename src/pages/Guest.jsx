@@ -18,7 +18,8 @@ import {
 } from "lucide-react";
 import Icon from "../Images/logo.png";
 import Icon1 from "../Images/icon3.png";
-import Mdrrmo from "../Images/logo1.png";
+import Mdrrmo from "../Images/MDRRMO.jpg";
+import LOGO from "../Images/logo1.png";
 import hotImg from "../Images/hotline-h1.png";
 
 import UserMonthlyIncidentGraph from "../components/UserMonthlyIncidentGraph";
@@ -179,14 +180,14 @@ export default function Home() {
 
         <div
           aria-hidden="true"
-          className="absolute -right-16 bottom-0 -z-10 h-96 w-96 rounded-full bg-purple-500/20 blur-3xl"
+          className="absolute -right-16 bottom-0 -z-10 h-96 w-96 rounded-full bg-blue-500/20 blur-3xl"
         />
 
         <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 pb-24 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20 lg:px-8 lg:pb-28">
           {/* Hero copy */}
           <div className="relative z-20 text-center lg:text-left">
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-300/25 bg-blue-400/10 px-4 py-2 text-[10px] font-extrabold uppercase tracking-[0.2em] text-blue-100 backdrop-blur-md sm:text-xs">
-            
+             
               Naic, Cavite
             </div>
 
@@ -194,7 +195,7 @@ export default function Home() {
               Report Hazards.
               <br />
               Keep Naic{" "}
-              <span className="bg-gradient-to-r from-blue-400 via-purple-400 to-red-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
                 safe.
               </span>
             </h1>
@@ -209,7 +210,7 @@ export default function Home() {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start">
               <Link
                 to="/guest/hazardmap"
-                className="group inline-flex min-h-14 items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-4 text-sm font-extrabold text-white shadow-2xl shadow-blue-950/40 transition hover:-translate-y-0.5 hover:from-blue-700 hover:to-purple-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#071426] sm:text-base"
+                className="group inline-flex min-h-14 items-center justify-center gap-3 rounded-2xl bg-blue-600 px-6 py-4 text-sm font-extrabold text-white shadow-2xl shadow-blue-950/40 transition hover:-translate-y-0.5 hover:from-blue-700 hover:to-purple-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#071426] sm:text-base"
               >
                 <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/15">
                   <Map className="h-5 w-5" aria-hidden="true" />
@@ -249,14 +250,14 @@ export default function Home() {
               {/* Main image */}
               <div className="absolute right-0 top-0 h-[370px] w-[84%] overflow-hidden rounded-[2rem] border-4 border-white/10 bg-slate-300 shadow-2xl sm:h-[440px]">
                 <img
-                                  src={Mdrrmo}
+                                  src={LOGO}
                                   alt="Flooding affecting a community"
                                   className="h-full w-full object-cover"
                                 />
 
                 <div className="absolute inset-0 bg-gradient-to-t from-[#071426] via-[#071426]/15 to-transparent" />
 
-               
+                
 
                 <div className="absolute bottom-0 left-0 right-0 p-6">
                   <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-blue-300">
@@ -331,8 +332,7 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-{/* ══════════════════════════════════════════════════════════
+      {/* ══════════════════════════════════════════════════════════
     REPORT TYPES COMPARISON
 ══════════════════════════════════════════════════════════ */}
 
@@ -485,7 +485,7 @@ export default function Home() {
     </div>
   </div>
 </section>
-    
+
       {/* ══════════════════════════════════════════════════════════
           ANALYTICS
       ══════════════════════════════════════════════════════════ */}
@@ -517,13 +517,47 @@ export default function Home() {
 
           <div className="mt-10 grid min-w-0 gap-6 xl:grid-cols-1">
             <article className="min-w-0">
-             
+              <div className="mb-4 flex items-center gap-3 rounded-2xl border border-red-100 bg-red-50 p-4 dark:border-red-900/70 dark:bg-red-950/20">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300">
+                  <Siren
+                    className="h-5 w-5"
+                    aria-hidden="true"
+                  />
+                </div>
+
+                <div>
+                  <h3 className="text-sm font-black text-slate-900 dark:text-white">
+                    Incident Reports
+                  </h3>
+
+                  <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
+                    Monthly incident volume by type and priority.
+                  </p>
+                </div>
+              </div>
 
               <UserMonthlyIncidentGraph />
             </article>
 
             <article className="min-w-0">
-             
+              <div className="mb-4 flex items-center gap-3 rounded-2xl border border-orange-100 bg-orange-50 p-4 dark:border-orange-900/70 dark:bg-orange-950/20">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-300">
+                  <AlertTriangle
+                    className="h-5 w-5"
+                    aria-hidden="true"
+                  />
+                </div>
+
+                <div>
+                  <h3 className="text-sm font-black text-slate-900 dark:text-white">
+                    Hazard Reports
+                  </h3>
+
+                  <p className="mt-1 text-xs leading-5 text-slate-500 dark:text-slate-400">
+                    Monthly natural disaster volume by type and risk.
+                  </p>
+                </div>
+              </div>
 
               <UserHazardMonthlyGraph />
             </article>
@@ -640,7 +674,7 @@ export default function Home() {
       <footer className="border-t border-slate-200 bg-white py-8 dark:border-slate-800 dark:bg-slate-900">
         <div className="mx-auto flex max-w-7xl flex-col gap-5 px-4 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
           <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-purple-600 text-white shadow-lg">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600 text-white shadow-lg">
               <img
                                   src={Icon}
                                   alt="SafeResponse Logo"

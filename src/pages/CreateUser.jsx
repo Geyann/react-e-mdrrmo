@@ -17,6 +17,7 @@ import {
   ChevronDown,
   Eye,
   EyeOff,
+  FileText,
   IdCard,
   Info,
   Loader2,
@@ -165,6 +166,132 @@ const FILE_UPLOAD_FIELDS =
   ID_UPLOAD_FIELDS.filter(
     ({ cameraOnly }) => !cameraOnly,
   );
+
+/* =============================================================
+ * TERMS & PRIVACY CONTENT (RA 10173)
+ * ============================================================= */
+
+const TERMS_SECTIONS = [
+  {
+    title: "1. Introduction and Legal Basis",
+    body: `SafeResponse is the official digital platform of the Office of the Municipal Disaster Risk Reduction and Management Officer (OMDRRMO / MDRRMO) of Naic, Cavite. By creating an account, you agree to these Terms and Conditions and the Privacy Notice below.
+
+This registration and the processing of your personal information are governed by the Data Privacy Act of 2012 (Republic Act No. 10173), its Implementing Rules and Regulations, and related circulars of the National Privacy Commission (NPC).`,
+  },
+  {
+    title: "2. Personal Data We Collect",
+    body: `When you register, the system collects and processes the following personal and sensitive personal information:
+
+• Account credentials: username, email address, and password (stored in hashed form)
+• Full name: first name, middle name, and last name
+• Age and birthdate
+• Complete residential address
+• Mobile / contact number
+• Government-issued identification: type of ID, ID number, and images of the front and back of the ID
+• Identity-verification photograph: a live or camera-captured photo of you holding your valid ID (face and ID must be clearly visible)
+
+After your account is approved, the system may also process data you voluntarily submit when using services, including but not limited to:
+
+• Incident / emergency reports (patient name, location, landmark, contact, incident type, priority, special needs, required tools, photos)
+• Hazard reports (location, category, risk level, description, photos, coordinates)
+• Vehicle borrow requests and related dispatch information
+• Outpatient check-up requests
+• Appointment requests
+• Account settings and notification preferences
+• System logs related to your account activity (for security and audit purposes)
+
+Images and documents you upload are stored in secure cloud storage managed by the system.`,
+  },
+  {
+    title: "3. Purpose of Collection and Processing",
+    body: `Your personal data is collected and processed for the following legitimate purposes:
+
+• To create, verify, and manage your resident account
+• To perform identity verification and prevent fraudulent or duplicate registrations
+• To allow MDRRMO staff and authorized personnel to contact you regarding emergencies, reports, appointments, and service requests
+• To process, prioritize, and respond to incident reports, hazard reports, medical/outpatient requests, vehicle requests, and related municipal disaster-risk-reduction services
+• To maintain accurate records required for municipal operations, reporting, and audit
+• To send service-related notifications (status updates, approvals, advisories) when enabled
+• To improve system security, detect abuse, and comply with legal obligations
+
+We process only the data necessary for these purposes.`,
+  },
+  {
+    title: "4. Legal Bases for Processing",
+    body: `Processing is based on:
+
+• Your informed consent given by accepting these Terms and the Privacy Notice
+• The legitimate interest and official functions of MDRRMO Naic in delivering disaster risk reduction, emergency response, and related public services
+• Compliance with applicable laws and regulations
+
+You may withdraw consent for non-essential processing by contacting the administrator, subject to the limitations of ongoing emergency or legal requirements.`,
+  },
+  {
+    title: "5. Storage, Retention, and Security",
+    body: `Your data is stored in systems controlled by or contracted for MDRRMO Naic (including authenticated database and storage services).
+
+• Account and registration data are retained while your account remains active and for a reasonable period thereafter as required for municipal records, audit, or legal purposes.
+• Identity documents and verification photos submitted for registration are retained for verification and compliance purposes and may be archived or securely deleted according to official retention schedules.
+• Reasonable organizational, physical, and technical security measures are applied to protect your data against unauthorized access, alteration, disclosure, or destruction.
+
+No system is completely risk-free. You are responsible for keeping your password confidential.`,
+  },
+  {
+    title: "6. Sharing and Disclosure",
+    body: `Your personal data may be accessed by:
+
+• Authorized MDRRMO Naic administrators and staff performing official duties
+• Designated responders or personnel involved in processing your specific service request
+• Service providers that host or process data on behalf of the system (under confidentiality and data-protection obligations)
+
+We do not sell your personal data. Disclosure to third parties outside the above occurs only when required by law, court order, or with your additional consent, or when necessary to protect life, health, or public safety in an emergency.`,
+  },
+  {
+    title: "7. Your Rights under RA 10173",
+    body: `As a data subject, you have the right to:
+
+• Be informed about the collection and processing of your personal data
+• Access your personal data held by the system
+• Object to processing in certain circumstances
+• Request correction (rectification) of inaccurate or incomplete data
+• Request erasure or blocking of data under the conditions provided by law
+• Data portability, where applicable
+• File a complaint with the National Privacy Commission
+• Be indemnified for damages suffered due to inaccurate, incomplete, outdated, false, unlawfully obtained, or unauthorized use of personal data, subject to the Act
+
+To exercise these rights, contact the MDRRMO Naic office or the system administrator through the official channels published in the application settings or municipal notices.`,
+  },
+  {
+    title: "8. Accuracy of Information and User Responsibilities",
+    body: `You agree that:
+
+• All information and images you submit are true, accurate, complete, and belong to you or are submitted with proper authority.
+• You will not create accounts using another person’s identity documents or photographs.
+• You will keep your contact details up to date so MDRRMO can reach you in emergencies.
+• Misrepresentation, submission of falsified IDs, or abuse of the system may result in denial of registration, account suspension/termination, and possible legal action.`,
+  },
+  {
+    title: "9. Account Approval and Use of Services",
+    body: `Registration creates a pending request only. An administrator must review and approve your account before you can sign in.
+
+While your account is pending, emergency assistance should still be requested through official MDRRMO hotlines and channels.
+
+After approval, continued use of SafeResponse is subject to these Terms and any additional guidelines published by MDRRMO Naic.`,
+  },
+  {
+    title: "10. Changes to these Terms",
+    body: `MDRRMO Naic may update these Terms and the Privacy Notice to reflect changes in law, technology, or operational requirements. Material changes will be communicated through the application or official notices. Continued use of the service after such notice constitutes acceptance of the updated terms where permitted by law.`,
+  },
+  {
+    title: "11. Contact",
+    body: `For questions about this registration, data processing, or to exercise your rights under RA 10173, contact:
+
+Office of the Municipal Disaster Risk Reduction and Management Officer – Naic
+Hotline and contact details are published in the application settings / official MDRRMO channels.
+
+By checking the acceptance box and submitting this form, you acknowledge that you have read, understood, and agree to these Terms and Conditions and the Privacy Notice, and you freely give your consent to the collection and processing of the personal data described above for the stated purposes.`,
+  },
+];
 
 /* =============================================================
  * HELPERS
@@ -622,6 +749,115 @@ function IdImageUploadField({
       </div>
 
       <FieldError>{error}</FieldError>
+    </div>
+  );
+}
+
+/* =============================================================
+ * TERMS & CONDITIONS MODAL
+ * ============================================================= */
+
+function TermsModal({ onClose }) {
+  useEffect(() => {
+    const previousOverflow =
+      document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
+
+    const handleEscape = (event) => {
+      if (event.key === "Escape") {
+        onClose();
+      }
+    };
+
+    window.addEventListener("keydown", handleEscape);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleEscape);
+    };
+  }, [onClose]);
+
+  return (
+    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-sm">
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="terms-title"
+        className="flex max-h-[90vh] w-full max-w-3xl flex-col overflow-hidden rounded-[1.75rem] border border-white/15 bg-white shadow-2xl"
+      >
+        {/* Header */}
+        <div className="flex shrink-0 items-center justify-between border-b border-slate-200 px-5 py-4">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-700">
+              <FileText className="h-5 w-5" />
+            </div>
+
+            <div>
+              <h3
+                id="terms-title"
+                className="text-base font-black text-slate-900"
+              >
+                Terms &amp; Conditions and Privacy Notice
+              </h3>
+
+              <p className="text-xs text-slate-500">
+                Data Privacy Act of 2012 (RA 10173)
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close terms"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-slate-500 transition hover:bg-slate-100 hover:text-slate-800"
+          >
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+
+        {/* Scrollable body */}
+        <div className="flex-1 overflow-y-auto px-5 py-5">
+          <div className="mb-5 flex items-start gap-3 rounded-2xl border border-blue-100 bg-blue-50 p-4">
+            <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-blue-600" />
+
+            <p className="text-xs leading-5 text-blue-800">
+              Please read carefully before creating an account.
+              By accepting, you consent to the collection and
+              processing of your personal data under the Data
+              Privacy Act of 2012 (Republic Act No. 10173).
+            </p>
+          </div>
+
+          <div className="space-y-6">
+            {TERMS_SECTIONS.map((section) => (
+              <section key={section.title}>
+                <h4 className="text-sm font-black text-slate-900">
+                  {section.title}
+                </h4>
+
+                <p className="mt-2 whitespace-pre-line text-xs leading-6 text-slate-600">
+                  {section.body}
+                </p>
+              </section>
+            ))}
+          </div>
+        </div>
+
+        {/* Footer */}
+        <div className="flex shrink-0 justify-end border-t border-slate-200 px-5 py-4">
+          <button
+            type="button"
+            onClick={onClose}
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-2.5 text-sm font-black text-white shadow-lg shadow-blue-600/20 transition hover:brightness-105"
+          >
+            <CheckCircle2 className="h-4 w-4" />
+
+            I Understand
+          </button>
+        </div>
+      </div>
     </div>
   );
 }
@@ -1243,6 +1479,11 @@ export default function CreateUser() {
   const [success, setSuccess] = useState("");
   const [fieldErrors, setFieldErrors] = useState({});
 
+  const [agreedToTerms, setAgreedToTerms] =
+    useState(false);
+
+  const [termsOpen, setTermsOpen] = useState(false);
+
   /* ===========================================================
      CLEAN UP IMAGE PREVIEWS AND TIMER
   =========================================================== */
@@ -1634,6 +1875,11 @@ export default function CreateUser() {
         "Complete address is required.";
     }
 
+    if (!agreedToTerms) {
+      errors.agreedToTerms =
+        "You must read and accept the Terms & Conditions and Privacy Notice to continue.";
+    }
+
     setFieldErrors(errors);
 
     return Object.keys(errors).length === 0;
@@ -1873,6 +2119,7 @@ export default function CreateUser() {
 
       clearAllIdFiles();
       setFieldErrors({});
+      setAgreedToTerms(false);
 
       if (formRef.current) {
         formRef.current.reset();
@@ -2028,8 +2275,6 @@ export default function CreateUser() {
                   services through SafeResponse.
                 </p>
               </div>
-
-             
             </div>
           </section>
 
@@ -2039,9 +2284,6 @@ export default function CreateUser() {
 
           <section className="max-h-[calc(100vh-7rem)] overflow-y-auto p-6 sm:p-10 lg:p-12">
             <div className="mx-auto max-w-2xl">
-              {/* Heading */}
-            
-
               {/* Error */}
               {error && (
                 <div
@@ -2567,11 +2809,74 @@ export default function CreateUser() {
                   </p>
                 </div>
 
+                {/* Terms & Conditions acceptance */}
+                <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                  <div className="flex items-start gap-3">
+                    <input
+                      id="agreedToTerms"
+                      name="agreedToTerms"
+                      type="checkbox"
+                      checked={agreedToTerms}
+                      onChange={(event) => {
+                        setAgreedToTerms(
+                          event.target.checked,
+                        );
+                        setFieldErrors((previous) => ({
+                          ...previous,
+                          agreedToTerms: "",
+                        }));
+                        setError("");
+                      }}
+                      disabled={loading}
+                      className="mt-1 h-4 w-4 shrink-0 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                    />
+
+                    <div className="min-w-0 flex-1">
+                      <label
+                        htmlFor="agreedToTerms"
+                        className="text-sm font-semibold leading-5 text-slate-700"
+                      >
+                        I have read and agree to the{" "}
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setTermsOpen(true)
+                          }
+                          disabled={loading}
+                          className="font-black text-blue-700 underline decoration-blue-300 underline-offset-2 transition hover:text-purple-700 disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                          Terms &amp; Conditions and
+                          Privacy Notice
+                        </button>{" "}
+                        under the Data Privacy Act of 2012
+                        (RA 10173).
+                        <span className="text-rose-500">
+                          {" "}
+                          *
+                        </span>
+                      </label>
+
+                      <p className="mt-1.5 text-xs leading-5 text-slate-500">
+                        This includes consent to the
+                        collection of your name, contact
+                        details, address, age, birthdate,
+                        ID information, and verification
+                        photos for account creation and
+                        MDRRMO services.
+                      </p>
+                    </div>
+                  </div>
+
+                  <FieldError>
+                    {fieldErrors.agreedToTerms}
+                  </FieldError>
+                </div>
+
                 {/* Submit */}
                 <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
                   <button
                     type="submit"
-                    disabled={loading}
+                    disabled={loading || !agreedToTerms}
                     className="group inline-flex min-h-12 flex-1 items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-3 text-sm font-black text-white shadow-xl shadow-blue-600/20 transition hover:-translate-y-0.5 hover:shadow-2xl disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
                   >
                     {loading ? (
@@ -2614,6 +2919,10 @@ export default function CreateUser() {
           </section>
         </div>
       </div>
+
+      {termsOpen && (
+        <TermsModal onClose={() => setTermsOpen(false)} />
+      )}
     </main>
   );
 }

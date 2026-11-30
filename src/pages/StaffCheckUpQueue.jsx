@@ -358,7 +358,7 @@ const StaffCheckUpQueue = () => {
                   <th className="px-4 py-4 text-left text-sm font-bold text-slate-700">Preferred Schedule</th>
                   <th className="px-4 py-4 text-left text-sm font-bold text-slate-700">Mobility</th>
                   <th className="px-4 py-4 text-left text-sm font-bold text-slate-700">Status</th>
-                  <th className="px-4 py-4 text-left text-sm font-bold text-slate-700">Staff Note</th>
+                  <th className="px-12   py-4 text-left text-sm font-bold text-slate-700">Staff Note</th>
                   <th className="px-4 py-4 text-left text-sm font-bold text-slate-700">Actions</th>
                 </tr>
               </thead>
@@ -425,10 +425,10 @@ const StaffCheckUpQueue = () => {
                           ) : (
                             <input
                               type="text"
-                              placeholder="Note (required to decline)"
+                              placeholder="Note (required if declining)"
                               value={noteDrafts[c.id] || ''}
                               onChange={(e) => setNote(c.id, e.target.value)}
-                              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-purple-500 outline-none"
+                              className="w-full mr-30 px-2 py-2 border border-slate-300 rounded-lg text-xl focus:ring-2 focus:ring-purple-500 outline-none"
                             />
                           )}
                         </td>
