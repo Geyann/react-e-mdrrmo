@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "../createClient"; // adjust path if needed
 import Gian from "../Images/Gian.jpg";
 import joris from "../Images/Joris.webp";
-import Jerame from "../Images/Jerame.jpg";
+import Jerame from "../Images/jerame.jpg";
 import {
   Activity,
   Ambulance,
