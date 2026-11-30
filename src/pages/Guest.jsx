@@ -195,7 +195,7 @@ export default function Home() {
               Report Hazards.
               <br />
               Keep Naic{" "}
-              <span className="bg-blue-600 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
                 safe.
               </span>
             </h1>
