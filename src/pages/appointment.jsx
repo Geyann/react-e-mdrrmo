@@ -536,7 +536,7 @@ window.dispatchEvent(new Event("mdrrmo:notif-refresh"));
 
   if (pageLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 dark:bg-slate-950">
+      <div className="flex min-h-screen items-center justify-center bg-blue-600 px-4 dark:bg-blue-900">
         <div className="text-center">
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-r from-blue-600 via-blue-600 to-purple-600 shadow-xl">
             <Loader2 className="h-8 w-8 animate-spin text-white" />

@@ -791,7 +791,7 @@ export default function Notification({ className = "" }) {
               onClick={(e) => e.stopPropagation()}
             >
               {/* Header – gradient to match portal top bar */}
-              <div className="flex items-center justify-between bg-blue-600 px-4 py-3.5">
+              <div className="flex items-center justify-between bg-blue-600 px-4 py-3.5 dark:bg-blue-900">
                 <div className="min-w-0">
                   <p className="text-sm font-black text-white flex items-center gap-2">
                     Notifications

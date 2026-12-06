@@ -444,7 +444,7 @@ export default function UserMonthlyHazardGraph() {
       <section
         aria-busy="true"
         aria-label="Loading hazard report analytics"
-        className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg dark:border-slate-700 dark:bg-slate-800"
+        className="overflow-hidden rounded-2xl border border-slate-200 bg-blue-600 shadow-lg dark:border-slate-700 dark:bg-blue-900"
       >
         <div className="border-b border-slate-100 bg-slate-50 px-5 py-4 dark:border-slate-700 dark:bg-slate-900">
           <div className="flex items-center gap-3">

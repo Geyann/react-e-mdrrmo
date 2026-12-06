@@ -267,7 +267,7 @@ const BorrowedVehicles = () => {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50">
+      <div className="flex min-h-screen items-center justify-center bg-blue-600 px-4 dark:bg-blue-900">
         <div className="text-center">
           <div className="mx-auto h-12 w-12 animate-spin rounded-full border-b-2 border-purple-600"></div>
           <p className="mt-4 font-semibold text-gray-600">

@@ -37,7 +37,7 @@ import { supabase } from "../createClient";
  * ============================================================= */
 
 const GRADIENT_CLASS =
-  "bg-blue-600";
+  "bg-blue-600 px-4 dark:bg-blue-900 lg:px-6 xl:px-8";
 
 const PROFILE_BUCKET = "images";
 const MAX_PROFILE_IMAGE_BYTES = 8 * 1024 * 1024;
@@ -789,7 +789,7 @@ function ProfilePictureEditor({
             ? "Change profile picture"
             : "Add profile picture"
         }
-        className="absolute -bottom-2 -left-2 flex h-9 w-9 items-center justify-center rounded-xl border-2 border-white bg-blue-600 to-purple-600 text-white shadow-lg transition hover:brightness-105 focus:outline-none focus-visible:ring-4 focus-visible:ring-white/40 disabled:cursor-not-allowed disabled:opacity-60"
+        className="absolute -bottom-2 -left-2 flex h-9 w-9 items-center justify-center rounded-xl border-2 border-white bg-blue-600 text-white shadow-lg transition hover:brightness-105 focus:outline-none focus-visible:ring-4 focus-visible:ring-white/40 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {uploading ? (
           <Loader2 className="h-4 w-4 animate-spin" />

@@ -427,9 +427,9 @@ window.dispatchEvent(new Event("mdrrmo:notif-refresh"));
 
   if (loadingReporter) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 dark:bg-slate-950">
+      <div className="flex min-h-screen items-center justify-center bg-blue-600 px-4 dark:bg-blue-900">
         <div className="text-center">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-r from-blue-600 via-blue-600 to-purple-600 shadow-xl">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-600 shadow-xl">
             <Loader2 className="h-8 w-8 animate-spin text-white" />
           </div>
           <p className="mt-5 text-sm font-black text-slate-700 dark:text-slate-200">
@@ -444,7 +444,7 @@ window.dispatchEvent(new Event("mdrrmo:notif-refresh"));
     return (
       <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 dark:bg-slate-950">
         <div className="w-full max-w-md overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900">
-          <div className="h-2 bg-gradient-to-r from-blue-600 via-blue-600 to-purple-600" />
+          <div className="h-2 bg-blue-600" />
           <div className="p-8 text-center">
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-rose-100 dark:bg-rose-950/50">
               <Siren className="h-8 w-8 text-rose-600" />
@@ -458,7 +458,7 @@ window.dispatchEvent(new Event("mdrrmo:notif-refresh"));
             <button
               type="button"
               onClick={() => navigate("/login")}
-              className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-blue-600 to-purple-600 px-6 py-3 text-sm font-black text-white shadow-lg transition hover:brightness-105"
+              className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-black text-white shadow-lg transition hover:brightness-105"
             >
               <LogIn className="h-4 w-4" />
               Go to Login
@@ -831,7 +831,7 @@ function ReportSuccess({ info, onGoToDashboard, onSubmitAnother }) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-10 dark:bg-slate-950">
       <div className="w-full max-w-lg overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900">
-        <div className="bg-gradient-to-r from-blue-600 via-blue-600 to-purple-600 px-6 py-8 text-center text-white">
+        <div className="bg-blue-600 px-6 py-8 text-center text-white">
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/20">
             <CheckCircle2 className="h-9 w-9" />
           </div>
@@ -884,7 +884,7 @@ function ReportSuccess({ info, onGoToDashboard, onSubmitAnother }) {
             <button
               type="button"
               onClick={onGoToDashboard}
-              className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-blue-600 to-purple-600 px-5 py-3 text-sm font-black text-white shadow-lg transition hover:brightness-105"
+              className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-black text-white shadow-lg transition hover:brightness-105"
             >
               Back to Dashboard
             </button>

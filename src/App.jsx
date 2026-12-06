@@ -208,7 +208,7 @@ export default function App() {
   return (
     <SettingsProvider>
       <AppDialogProvider>
-      <div className="app-gradient-frame min-h-screen bg-gradient-to-r from-blue-600 via-blue-600 to-purple-600 md:p-2">
+      <div className="app-gradient-frame min-h-screen bg-blue-600 md:p-2">
         <div className="app-surface min-h-[calc(100vh-1rem)] overflow-visible rounded-none bg-slate-50 shadow-2xl md:rounded-[1.75rem] dark:bg-slate-950">
           {renderNavbar()}
 

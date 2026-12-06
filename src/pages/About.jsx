@@ -35,7 +35,7 @@ import hotImg from "../Images/hotline-h1.png";
 import logoImg from "../Images/logoImg.webp";
 
 const GRADIENT_CLASS =
-  "bg-gradient-to-r from-blue-600 via-blue-600 to-purple-600";
+  "bg-blue-600 px-4 dark:bg-blue-900 sm:px-6 lg:px-8";
 
 // Fallback values (used when table is empty or fetch fails)
 const FALLBACK = {

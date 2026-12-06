@@ -39,7 +39,7 @@ import { supabase } from "../createClient";
  * ============================================================= */
 
 const GRADIENT_CLASS =
-  "bg-gradient-to-r from-blue-600 via-blue-600 to-purple-600";
+  "bg-blue-600";
 
 const ID_BUCKET = "pending_ids";
 const MAX_ID_FILE_BYTES = 8 * 1024 * 1024;
@@ -854,7 +854,7 @@ function CameraCaptureModal({ onClose, onCapture }) {
             disabled={
               cameraStatus !== "ready" || Boolean(cameraError)
             }
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-2.5 text-sm font-black text-white shadow-lg shadow-blue-600/20 transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-2.5 text-sm font-black text-white shadow-lg shadow-blue-600/20 transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {cameraStatus === "capturing" ? (
               <>
@@ -1780,11 +1780,11 @@ export default function CreateUserForOauth() {
       >
         <div
           aria-hidden="true"
-          className="absolute -left-32 -top-32 h-96 w-96 rounded-full bg-blue-400/30 blur-3xl"
+          className="absolute -left-32 -top-32 h-96 w-96 rounded-full bg-blue-600 px-4 dark:bg-blue-900 blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="absolute -bottom-40 -right-24 h-[30rem] w-[30rem] rounded-full bg-purple-400/35 blur-3xl"
+          className="absolute -bottom-40 -right-24 h-[30rem] w-[30rem] rounded-full bg-blue-600 blur-3xl"
         />
 
         <div className="relative z-10 flex flex-col items-center gap-4 text-white">
@@ -2312,7 +2312,7 @@ export default function CreateUserForOauth() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="group inline-flex min-h-12 flex-1 items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-3 text-sm font-black text-white shadow-xl shadow-blue-600/20 transition hover:-translate-y-0.5 hover:shadow-2xl disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
+                    className="group inline-flex min-h-12 flex-1 items-center justify-center gap-3 rounded-2xl bg-blue-600 px-6 py-3 text-sm font-black text-white shadow-xl shadow-blue-600/20 transition hover:-translate-y-0.5 hover:shadow-2xl disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
                   >
                     {loading ? (
                       <>

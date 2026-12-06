@@ -40,7 +40,7 @@ import { supabase } from "../createClient";
  * ============================================================= */
 
 const GRADIENT_CLASS =
-  "bg-gradient-to-r from-blue-600 via-blue-600 to-purple-600";
+  "bg-blue-600 px-4 dark:bg-blue-900 lg:px-6 xl:px-8";
 
 const PASSWORD_SALT = "hackerai-salt-2024";
 const ID_BUCKET = "pending_ids";
@@ -1408,7 +1408,7 @@ function IdHolderCameraField({
               government-issued ID.
             </p>
 
-            <span className="mt-4 inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-2 text-xs font-black text-white shadow-lg shadow-blue-600/20">
+            <span className="mt-4 inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-2 text-xs font-black text-white shadow-lg shadow-blue-600/20 dark:shadow-blue-600/30 transition hover:brightness-105 disabled:cursor-not-allowed disabled:opacity-50">
               <Camera className="h-4 w-4" />
 
               Open Camera
@@ -2227,7 +2227,7 @@ export default function CreateUser() {
               BRAND PANEL
           ================================================= */}
 
-          <section className="relative overflow-hidden bg-gradient-to-br from-blue-700 via-blue-600 to-purple-700 p-8 text-white sm:p-10 lg:p-12">
+          <section className="relative overflow-hidden bg-blue-600 p-8 text-white sm:p-10 lg:p-12 dark:bg-blue-900">
             <div
               aria-hidden="true"
               className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-white/10 blur-2xl"
@@ -2799,7 +2799,7 @@ export default function CreateUser() {
                 <div className="flex items-start gap-3 rounded-2xl border border-blue-100 bg-blue-50 p-4">
                   <Info className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
 
-                  <p className="text-xs leading-5 text-blue-800">
+                  <p className="text-xs leading-5 text-blue-800 dark:text-blue-200" >
                     After you submit this form, an
                     administrator must review and approve
                     your account before you can sign in.
@@ -2843,7 +2843,7 @@ export default function CreateUser() {
                             setTermsOpen(true)
                           }
                           disabled={loading}
-                          className="font-black text-blue-700 underline decoration-blue-300 underline-offset-2 transition hover:text-purple-700 disabled:cursor-not-allowed disabled:opacity-50"
+                          className="font-black text-blue-700 underline decoration-blue-300 underline-offset-2 transition hover:text-blue-900 disabled:cursor-not-allowed disabled:opacity-50"
                         >
                           Terms &amp; Conditions and
                           Privacy Notice
@@ -2877,7 +2877,7 @@ export default function CreateUser() {
                   <button
                     type="submit"
                     disabled={loading || !agreedToTerms}
-                    className="group inline-flex min-h-12 flex-1 items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-3 text-sm font-black text-white shadow-xl shadow-blue-600/20 transition hover:-translate-y-0.5 hover:shadow-2xl disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
+                    className="group inline-flex min-h-12 flex-1 items-center justify-center gap-3 rounded-2xl bg-blue-600 px-6 py-3 text-sm font-black text-white shadow-xl shadow-blue-600/20 transition hover:-translate-y-0.5 hover:shadow-2xl disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
                   >
                     {loading ? (
                       <>
@@ -2909,7 +2909,7 @@ export default function CreateUser() {
                       navigate("/login")
                     }
                     disabled={loading}
-                    className="font-black text-blue-700 underline decoration-blue-300 underline-offset-4 transition hover:text-purple-700 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="font-black text-blue-700 underline decoration-blue-300 underline-offset-4 transition hover:text-blue-900 disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     Login here
                   </button>

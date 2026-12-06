@@ -936,7 +936,7 @@ export default function AdminDashboard() {
 
   if (authState === "checking") {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50 dark:bg-slate-950">
+      <div className="min-h-screen flex items-center justify-center bg-blue-600 dark:bg-blue-900">
         <div className="text-center">
           <Loader2 className="w-10 h-10 animate-spin text-purple-600 mx-auto" />
           <p className="mt-3 text-sm text-gray-500 dark:text-slate-400 font-semibold">

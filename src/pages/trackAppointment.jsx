@@ -39,7 +39,7 @@ import { supabase } from "../createClient";
    ══════════════════════════════════════════════════════════════════ */
 
 const REQUEST_GRADIENT =
-  "bg-gradient-to-r from-blue-600 via-blue-600 to-purple-600";
+  "bg-blue-600";
 
 /* ══════════════════════════════════════════════════════════════════
    STATUS CONFIGURATION
@@ -1871,7 +1871,7 @@ export default function MyRequests() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 dark:bg-slate-950">
+      <div className="flex min-h-screen items-center justify-center bg-blue-600 px-4 dark:bg-blue-900">
         <div className="text-center">
           <div
             className={`${REQUEST_GRADIENT} mx-auto flex h-16 w-16 items-center justify-center rounded-2xl shadow-xl shadow-blue-600/20`}
