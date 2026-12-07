@@ -132,7 +132,7 @@ const StaffRegister = () => {
 
       <div className="bg-white rounded-3xl shadow-2xl overflow-hidden max-w-md w-full">
         {/* Header */}
-        <div className="bg-gradient-to-r from-purple-600 to-indigo-600 p-6 text-center">
+        <div className="bg-blue-600 p-6 text-center">
           <img src={imgLogo} className="w-22 h-20 mx-auto text-white mb-2" alt="logo" />
           <h2 className="text-2xl font-bold text-white flex items-center justify-center gap-2">
             <Shield className="w-6 h-6" />
@@ -296,7 +296,7 @@ const StaffRegister = () => {
           <button
             type="submit"
             disabled={loading}
-            className="w-full mt-2 bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold py-3.5 rounded-xl hover:from-purple-700 hover:to-indigo-700 transition shadow-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+            className="w-full mt-2 bg-blue-600 text-white font-bold py-3.5 rounded-xl hover:bg-Blue-900  transition shadow-lg disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
           >
             {loading ? (
               <>

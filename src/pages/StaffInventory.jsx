@@ -406,7 +406,7 @@ export default function StaffInventory() {
   return (
     <div className="min-h-screen bg-slate-50 pb-16 pt-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <header className="overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-700 to-purple-700 text-white shadow-xl">
+        <header className="overflow-hidden rounded-3xl bg-blue-600 text-white shadow-xl">
           <div className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3">
               <ShieldCheck className="h-8 w-8" />

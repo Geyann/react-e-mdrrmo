@@ -918,7 +918,7 @@ export default function LoginPage() {
   ══════════════════════════════════════════════════════════════ */
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-gradient-to-br from-blue-700 via-blue-600 to-purple-700 px-4 py-6 sm:px-6 lg:px-8">
+    <main className="relative min-h-screen overflow-hidden bg-blue-600 px-4 py-6 sm:px-6 lg:px-8 dark:bg-blue-950">
       {/* Decorative background */}
       <div
         aria-hidden="true"
@@ -948,7 +948,7 @@ export default function LoginPage() {
       <div className="relative z-10 mx-auto flex min-h-[calc(100vh-3rem)] w-full max-w-6xl items-center justify-center py-16">
         <div className="grid w-full overflow-hidden rounded-[2rem] border border-white/20 bg-white shadow-2xl shadow-blue-950/30 lg:grid-cols-[1.05fr_0.95fr]">
           {/* Brand panel */}
-          <section className="relative overflow-hidden bg-gradient-to-br from-blue-700 via-blue-600 to-purple-700 p-8 text-white sm:p-10 lg:p-12">
+          <section className="relative overflow-hidden bg-blue-600 p-8 text-white sm:p-10 lg:p-12 dark:bg-blue-900">
             <div
               aria-hidden="true"
               className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-white/10 blur-2xl"
@@ -1123,7 +1123,7 @@ export default function LoginPage() {
                     loading ||
                     googleLoading
                   }
-                  className="group inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-2xl bg-gradient-to-r from-blue-600 to-purple-600 px-5 py-3.5 text-sm font-black text-white shadow-xl shadow-blue-600/20 transition hover:-translate-y-0.5 hover:from-blue-700 hover:to-purple-700 hover:shadow-2xl disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
+                  className="group inline-flex min-h-14 w-full items-center justify-center gap-3 rounded-2xl bg-blue-600 dark:bg-blue-900 px-5 py-3.5 text-sm font-black text-white shadow-xl shadow-blue-600/20 transition hover:-translate-y-0.5 hover:from-blue-700 hover:to-purple-700 hover:shadow-2xl disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:translate-y-0"
                 >
                   {loading ? (
                     <>
@@ -1176,7 +1176,7 @@ export default function LoginPage() {
               <div className="mt-6 flex items-start gap-3 rounded-2xl border border-blue-100 bg-blue-50 p-4">
                 <Info className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
 
-                <p className="text-xs leading-5 text-blue-800">
+                <p className="text-xs leading-5 text-blue-800 dark:text-blue-100">
                   Google accounts must first be approved
                   by an administrator before accessing the
                   resident portal.
@@ -1188,7 +1188,7 @@ export default function LoginPage() {
                 Do not have an account?{" "}
                 <Link
                   to="/register"
-                  className="font-black text-blue-700 underline decoration-blue-300 underline-offset-4 transition hover:text-purple-700"
+                  className="font-black text-blue-700 underline decoration-blue-300 underline-offset-4 transition hover:text-blue-900"
                 >
                   Create an account
                 </Link>

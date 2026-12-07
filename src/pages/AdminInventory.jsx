@@ -603,7 +603,7 @@ export default function AdminInventory() {
 
         <main className="mt-6">
           {loading ? (
-            <div className="flex min-h-80 items-center justify-center rounded-2xl border border-slate-200 bg-white">
+            <div className="flex min-h-80 items-center justify-center rounded-2xl border border-slate-200 bg-blue-600 shadow-lg dark:border-slate-700 dark:bg-blue-900">
               <div className="text-center">
                 <Loader2 className="mx-auto h-10 w-10 animate-spin text-indigo-600" />
                 <p className="mt-3 font-semibold text-slate-500">

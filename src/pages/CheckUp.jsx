@@ -664,9 +664,9 @@ export default function CheckUp() {
   /* ── Loading state ─────────────────────────────────────────────── */
   if (resolving) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 dark:bg-slate-950">
+      <div className="flex min-h-screen items-center justify-center bg-blue-600 px-4 dark:bg-blue-900">
         <div className="text-center">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-r from-blue-600 via-blue-600 to-purple-600 shadow-xl">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-600 shadow-xl dark:bg-blue-900">
             <Loader2 className="h-8 w-8 animate-spin text-white" />
           </div>
           <p className="mt-5 text-sm font-black text-slate-700 dark:text-slate-200">
@@ -755,7 +755,7 @@ export default function CheckUp() {
           </p>
         </div>
       ) : (
-        <div className="mb-7 flex items-start gap-3 rounded-2xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-800 dark:border-blue-800/70 dark:bg-blue-950/40 dark:text-blue-200">
+        <div className="mb-7 flex items-start gap-3 rounded-2xl border border-blue-200 bg-blue-600 p-4 text-sm text-blue-800 dark:border-blue-900 dark:bg-blue-900 dark:text-blue-200">
           <User className="mt-0.5 h-5 w-5 shrink-0 text-blue-600" />
           <p className="text-xs leading-6">
             Your reporter name and account ID are attached automatically. You
@@ -1021,8 +1021,8 @@ export default function CheckUp() {
 
 function CheckUpSuccess({ info, isStaff, onGoToDashboard, onSubmitAnother }) {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-10 dark:bg-slate-950">
-      <div className="w-full max-w-lg overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900">
+    <div className="flex min-h-screen items-center justify-center bg-blue-600 px-4 py-10 dark:bg-blue-900">
+      <div className="w-full max-w-lg overflow-hidden rounded-[2rem] border border-slate-200 bg-blue-600 shadow-2xl dark:border-blue-700 dark:bg-blue-900">
         <div className="bg-gradient-to-r from-blue-600 via-blue-600 to-purple-600 px-6 py-8 text-center text-white">
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white/15 ring-1 ring-white/20">
             <CheckCircle2 className="h-9 w-9" />

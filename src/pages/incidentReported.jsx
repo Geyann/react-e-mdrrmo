@@ -177,7 +177,7 @@ const IncidentReported = () => {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50">
+      <div className="min-h-screen flex items-center justify-center bg-blue-600 px-4 dark:bg-blue-900">
         <div role="status" aria-live="polite" className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-purple-600 mx-auto"></div>
           <p className="mt-4 text-gray-600 font-semibold">Loading incident reports...</p>

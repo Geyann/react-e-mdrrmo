@@ -31,7 +31,7 @@ const IncidentDashboard = () => {
 
   useEffect(() => { fetchData(); }, []);
 
-  if (loading) return <div className="p-10 font-mono text-blue-600">LOADING_SYSTEM...</div>;
+  if (loading) return <div className="p-10 font-mono text-blue-600 px-4 dark:bg-blue-900">LOADING_SYSTEM...</div>;
 
   return (
     <div className="p-8 bg-gray-50 min-h-screen">

@@ -368,7 +368,7 @@ export default function PortalNavbar({
       "justify-start px-3 py-2.5",
       collapsed ? "lg:justify-center lg:px-2" : "lg:justify-start lg:px-4",
       isActive
-        ? "bg-white text-purple-700 shadow-lg"
+        ? "bg-white text-blue-700 shadow-lg"
         : "text-white hover:bg-white/15 hover:text-white",
     ].join(" ");
 
@@ -414,7 +414,7 @@ export default function PortalNavbar({
       {/* =====================================================
           TOP NAVIGATION
       ===================================================== */}
-      <header className="fixed inset-x-0 top-0 z-[1000] h-16 border-b border-white/20 bg-blue-600 shadow-xl shadow-purple-950/15">
+      <header className="fixed inset-x-0 top-0 z-[1000] h-16 border-b border-white/20 bg-blue-600 shadow-xl shadow-purple-950/15 dark:bg-blue-900">
         <div className="flex h-full items-center justify-between gap-3 px-3 sm:px-5">
           {/* Left side */}
           <div className="flex min-w-0 items-center gap-2 sm:gap-3">

@@ -658,7 +658,7 @@ export default function CheckUpTable() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50 dark:bg-slate-950">
+      <div className="flex min-h-screen items-center justify-center bg-blue-600 dark:bg-blue-900">
         <div className="text-center">
           <Loader2 className="mx-auto h-12 w-12 animate-spin text-purple-600" />
 

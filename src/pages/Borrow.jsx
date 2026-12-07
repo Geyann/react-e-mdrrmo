@@ -338,9 +338,9 @@ export default function Borrow() {
 
   if (loadingRequester) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 dark:bg-slate-950">
+      <div className="flex min-h-screen items-center justify-center bg-blue-600 px-4 dark:bg-blue-900">
         <div className="text-center">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-r from-blue-600 via-blue-600 to-purple-600 shadow-xl">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-600 shadow-xl dark:bg-blue-900">
             <Loader2 className="h-8 w-8 animate-spin text-white" />
           </div>
           <p className="mt-5 text-sm font-black text-slate-700 dark:text-slate-200">

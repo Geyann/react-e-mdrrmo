@@ -38,7 +38,7 @@ import { supabase } from "../createClient";
    ══════════════════════════════════════════════════════════════════ */
 
 const GRADIENT_CLASS =
-  "bg-gradient-to-r from-blue-600 via-blue-600 to-purple-600";
+  "bg-blue-600 px-4 dark:bg-blue-900 sm:px-6 lg:px-8";
 
 /* ══════════════════════════════════════════════════════════════════
    CONFIG
@@ -1145,7 +1145,7 @@ export default function Settings() {
   ------------------------------------------------------------ */
   if (loading && !account) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 dark:bg-slate-950">
+      <div className="flex min-h-screen items-center justify-center bg-blue-600 px-4 dark:bg-blue-900">
         <div className="text-center">
           <div
             className={`${GRADIENT_CLASS} mx-auto flex h-16 w-16 items-center justify-center rounded-2xl shadow-xl`}

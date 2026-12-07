@@ -380,7 +380,7 @@ export default function AuthCallback() {
 
   if (error) {
     return (
-      <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-blue-700 via-blue-600 to-purple-700 p-4">
+      <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-blue-600 p-4 dark:bg-blue-900">
         <div
           aria-hidden="true"
           className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-blue-400/30 blur-3xl"
@@ -422,7 +422,7 @@ export default function AuthCallback() {
               onClick={() =>
                 window.location.reload()
               }
-              className="min-h-12 rounded-2xl bg-gradient-to-r from-blue-600 to-purple-600 px-4 py-3 text-sm font-black text-white shadow-lg transition hover:from-blue-700 hover:to-purple-700"
+              className="min-h-12 rounded-2xl bg-blue-600  px-4 py-3 text-sm font-black text-white shadow-lg transition hover:bg-blue-700"
             >
               Try Again
             </button>
@@ -433,7 +433,7 @@ export default function AuthCallback() {
   }
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-blue-700 via-blue-600 to-purple-700 p-4">
+    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-blue-600 p-4 dark:bg-blue-900">
       <div
         aria-hidden="true"
         className="absolute -left-24 -top-24 h-80 w-80 rounded-full bg-blue-400/30 blur-3xl"
@@ -445,7 +445,7 @@ export default function AuthCallback() {
       />
 
       <section className="relative w-full max-w-md rounded-[2rem] border border-white/20 bg-white p-8 text-center shadow-2xl sm:p-10">
-        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-purple-600 text-white shadow-xl">
+        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-xl">
           <Loader2 className="h-8 w-8 animate-spin" />
         </div>
 

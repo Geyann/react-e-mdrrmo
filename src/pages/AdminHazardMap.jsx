@@ -1799,7 +1799,7 @@ const AdminHazardMap = () => {
         {/* MAP */}
         <div className="flex-1 relative h-full">
           {loading && (
-            <div className="absolute inset-0 z-[1000] bg-slate-900/60 flex items-center justify-center backdrop-blur-sm">
+            <div className="absolute inset-0 z-[1000] bg-blue-600 px-4 dark:bg-blue-900 flex items-center justify-center backdrop-blur-sm">
               <div className="text-center">
                 <div className="w-10 h-10 border-4 border-purple-500 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
                 <p className="text-purple-200 text-sm font-semibold">Loading hazard data...</p>

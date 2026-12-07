@@ -590,7 +590,7 @@ export default function ProfilePictureEditor({
             ? "Change picture"
             : "Add picture"
         }
-        className="absolute -bottom-2 -left-2 flex h-9 w-9 items-center justify-center rounded-xl border-2 border-white bg-gradient-to-r from-blue-600 via-blue-600 to-purple-600 text-white shadow-lg transition hover:brightness-105 focus:outline-none focus-visible:ring-4 focus-visible:ring-white/40 disabled:cursor-not-allowed disabled:opacity-60"
+        className="absolute -bottom-2 -left-2 flex h-9 w-9 items-center justify-center rounded-xl border-2 border-white bg-blue-600 text-white shadow-lg transition hover:brightness-105 focus:outline-none focus-visible:ring-4 focus-visible:ring-white/40 disabled:cursor-not-allowed disabled:opacity-60"
       >
         {uploading ? (
           <Loader2 className="h-4 w-4 animate-spin" />
