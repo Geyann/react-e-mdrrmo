@@ -10,10 +10,10 @@ import {
 } from "lucide-react";
 
 export const REQUEST_FORM_GRADIENT =
-  "bg-blue-600 px-4 dark:bg-blue-900 sm:px-6 lg:px-8";
+  "bg-blue-600 px-4 dark:bg-blue-900 ";
 
 export const FORM_INPUT_CLASS =
-  "w-full min-h-12 rounded-xl border border-slate-300 bg-blue-600 px-4 dark:bg-blue-900 py-3 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 hover:border-indigo-300 hover:bg-white focus:border-purple-500 focus:bg-white focus:ring-4 focus:ring-purple-500/10 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500";
+  "w-full min-h-12 rounded-xl border border-slate-300 bg-white px-4 dark:bg-blue-900 py-3 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 hover:border-indigo-300 hover:bg-white focus:border-purple-500 focus:bg-white focus:ring-4 focus:ring-purple-500/10 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-500";
 
 export const FORM_LABEL_CLASS =
   "text-sm font-bold text-slate-700 dark:text-slate-200";
